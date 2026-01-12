@@ -19,7 +19,8 @@ class Game
     
     begin
       # Set terminal to raw mode for better input handling
-      system("stty raw -echo") rescue nil
+      # onlcr ensures newlines are converted to \r\n for proper display
+      system("stty raw -echo onlcr") rescue nil
       
       puts "Snake Game - Use arrow keys or WASD to control"
       puts "Press 'q' to quit"

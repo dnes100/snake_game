@@ -8,28 +8,35 @@ class Board
 
   def render(snake, food, score)
     clear_screen
-    puts "Score: #{score}"
-    puts "+" + "-" * @width + "+"
+    
+    # Build entire output string first for better performance and reliability
+    # Use \r\n for proper line handling in raw terminal mode
+    output = "Score: #{score}\r\n"
+    output += "+" + "-" * @width + "+\r\n"
     
     @height.times do |y|
-      print "|"
+      output += "|"
       @width.times do |x|
         if snake.collides_with?(x, y)
           if snake.head == [x, y]
-            print "O"  # Snake head
+            output += "O"  # Snake head
           else
-            print "o"  # Snake body
+            output += "o"  # Snake body
           end
         elsif food == [x, y]
-          print "*"  # Food
+          output += "*"  # Food
         else
-          print " "  # Empty space
+          output += " "  # Empty space
         end
       end
-      puts "|"
+      output += "|\r\n"
     end
     
-    puts "+" + "-" * @width + "+"
+    output += "+" + "-" * @width + "+\r\n"
+    
+    # Print everything at once and flush
+    print output
+    $stdout.flush
   end
 
   def clear_screen
