@@ -7,12 +7,12 @@ class GameTest < Minitest::Test
   end
 
   def test_initialization_creates_snake
-    assert_not_nil @game.snake
+    refute_nil @game.snake
     assert_respond_to @game.snake, :head
   end
 
   def test_initialization_creates_board
-    assert_not_nil @game.board
+    refute_nil @game.board
     assert_equal 20, @game.board.width
     assert_equal 20, @game.board.height
   end
@@ -22,7 +22,7 @@ class GameTest < Minitest::Test
   end
 
   def test_initialization_places_food
-    assert_not_nil @game.food
+    refute_nil @game.food
     assert_equal 2, @game.food.length
     x, y = @game.food
     assert @game.board.valid_position?(x, y)
@@ -37,7 +37,7 @@ class GameTest < Minitest::Test
     @game.place_food
     new_food = @game.food
     
-    assert_not_nil new_food
+    refute_nil new_food
     assert_equal 2, new_food.length
     x, y = new_food
     assert @game.board.valid_position?(x, y)
@@ -91,13 +91,54 @@ class GameTest < Minitest::Test
     assert_includes [:up, :down, :left, :right], new_direction
   end
 
+  def test_handle_input_with_string_keys
+    # Test that string keys map to directions correctly
+    # Snake starts with :right, so we can change to :up
+    @game.handle_input('w')
+    assert_equal :up, @game.snake.direction
+    
+    # From :up, we can change to :left (not 180 degree)
+    @game.handle_input('a')
+    assert_equal :left, @game.snake.direction
+    
+    # From :left, we can change to :down (not 180 degree)
+    @game.handle_input('s')
+    assert_equal :down, @game.snake.direction
+    
+    # From :down, we can change to :right (not 180 degree)
+    @game.handle_input('d')
+    assert_equal :right, @game.snake.direction
+  end
+
+  def test_handle_input_when_game_not_running
+    @game.game_over
+    original_direction = @game.snake.direction
+    @game.handle_input(:up)
+    assert_equal original_direction, @game.snake.direction
+  end
+
+  def test_update_when_game_not_running
+    @game.game_over
+    initial_head = @game.snake.head.dup
+    @game.update
+    assert_equal initial_head, @game.snake.head  # Should not move
+  end
+
+  def test_check_collisions_triggers_game_over_on_wall_collision
+    # Move snake outside bounds
+    @game.snake.change_direction(:right)
+    25.times { @game.snake.move }
+    @game.check_collisions
+    assert_equal false, @game.running
+  end
+
   def test_update_advances_game_state
     initial_head = @game.snake.head.dup
     @game.update
     new_head = @game.snake.head
     
     # Snake should have moved or game state should have changed
-    assert_not_equal initial_head, new_head
+    refute_equal initial_head, new_head
   end
 
   def test_game_over_sets_running_to_false
@@ -106,8 +147,7 @@ class GameTest < Minitest::Test
   end
 
   def test_display_game_over_executes_without_error
-    assert_nothing_raised do
-      @game.display_game_over
-    end
+    @game.display_game_over
+    assert true  # If we get here, no error was raised
   end
 end

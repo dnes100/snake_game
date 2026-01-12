@@ -34,7 +34,7 @@ class BoardTest < Minitest::Test
     snake = Snake.new(10, 10)
     position = @board.random_empty_position(snake)
     
-    assert_not_nil position
+    refute_nil position
     assert_equal 2, position.length
     x, y = position
     assert @board.valid_position?(x, y)
@@ -45,7 +45,7 @@ class BoardTest < Minitest::Test
     position = @board.random_empty_position(snake)
     
     x, y = position
-    assert_equal false, snake.collides_with?(x, y)
+    refute snake.collides_with?(x, y)
   end
 
   def test_render_accepts_snake_food_and_score
@@ -54,14 +54,12 @@ class BoardTest < Minitest::Test
     score = 0
     
     # Should not raise an error
-    assert_nothing_raised do
-      @board.render(snake, food, score)
-    end
+    @board.render(snake, food, score)
+    assert true  # If we get here, no error was raised
   end
 
   def test_clear_screen_executes_without_error
-    assert_nothing_raised do
-      @board.clear_screen
-    end
+    @board.clear_screen
+    assert true  # If we get here, no error was raised
   end
 end

@@ -13,7 +13,7 @@ class SnakeTest < Minitest::Test
   end
 
   def test_initialization_has_default_direction
-    assert_not_nil @snake.direction
+    refute_nil @snake.direction
     assert_includes [:up, :down, :left, :right], @snake.direction
   end
 
@@ -22,7 +22,7 @@ class SnakeTest < Minitest::Test
     @snake.move
     new_head = @snake.head
     
-    assert_not_equal initial_head, new_head
+    refute_equal initial_head, new_head
   end
 
   def test_move_preserves_body_structure
@@ -43,6 +43,25 @@ class SnakeTest < Minitest::Test
     new_direction = original_direction == :right ? :down : :right
     @snake.change_direction(new_direction)
     assert_equal new_direction, @snake.direction
+  end
+
+  def test_change_direction_prevents_180_degree_turns
+    @snake.change_direction(:right)
+    original_direction = @snake.direction
+    @snake.change_direction(:left)  # Opposite direction
+    assert_equal original_direction, @snake.direction  # Should not change
+  end
+
+  def test_change_direction_ignores_invalid_directions
+    original_direction = @snake.direction
+    @snake.change_direction(:invalid)
+    assert_equal original_direction, @snake.direction
+  end
+
+  def test_grow_sets_growing_flag
+    assert_equal false, @snake.growing
+    @snake.grow
+    assert_equal true, @snake.growing
   end
 
   def test_collides_with_detects_head_collision
