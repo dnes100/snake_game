@@ -23,7 +23,7 @@ class Game
       system("stty raw -echo onlcr") rescue nil
       
       puts "Snake Game - Use arrow keys or WASD to control"
-      puts "Press 'q' to quit"
+      puts "\r\nPress 'q' to quit"
       sleep(2)
       
       # Thread for reading input
@@ -60,7 +60,7 @@ class Game
       while @running
         @board.render(@snake, @food, @score)
         update
-        sleep(0.15)  # Control game speed
+        sleep(0.3)  # Control game speed
       end
       
       @board.render(@snake, @food, @score)
@@ -72,7 +72,7 @@ class Game
       # Restore terminal settings
       system("stty #{original_state}") if original_state rescue nil
       system("stty sane") rescue nil
-      puts "\n"
+      puts "\r\n"
     end
   end
 
@@ -145,7 +145,7 @@ class Game
   end
 
   def display_game_over
-    puts "\nGame Over!"
-    puts "Final Score: #{@score}"
+    puts "\r\nGame Over!"
+    puts "\r\nFinal Score: #{@score}"
   end
 end

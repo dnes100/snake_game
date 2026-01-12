@@ -12,27 +12,27 @@ class Board
     # Build entire output string first for better performance and reliability
     # Use \r\n for proper line handling in raw terminal mode
     output = "Score: #{score}\r\n"
-    output += "+" + "-" * @width + "+\r\n"
+    output += "+" + "--" * @width + "+\r\n"
     
     @height.times do |y|
       output += "|"
       @width.times do |x|
         if snake.collides_with?(x, y)
           if snake.head == [x, y]
-            output += "O"  # Snake head
+            output += "O "  # Snake head
           else
-            output += "o"  # Snake body
+            output += "o "  # Snake body
           end
         elsif food == [x, y]
-          output += "*"  # Food
+          output += "* "  # Food
         else
-          output += " "  # Empty space
+          output += "  "  # Empty space
         end
       end
       output += "|\r\n"
     end
     
-    output += "+" + "-" * @width + "+\r\n"
+    output += "+" + "--" * @width + "+\r\n"
     
     # Print everything at once and flush
     print output
